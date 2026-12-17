@@ -1,0 +1,25 @@
+name: Pengingat masa berlaku
+on:
+  schedule:
+    - cron: '0 1 * * *'   # tiap hari 08:00 WIB
+  workflow_dispatch:
+    inputs:
+      hari_ini:
+        description: 'Uji: isi tanggal (YYYY-MM-DD) untuk simulasi, pesan hanya dicetak. Kosongkan untuk kirim sungguhan.'
+        required: false
+permissions:
+  contents: read
+jobs:
+  kirim:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: Kirim pengingat
+        env:
+          FONNTE_TOKEN: ${{ secrets.FONNTE_TOKEN }}
+          ADMIN_WA: ${{ secrets.ADMIN_WA }}
+          KONTAK: ${{ secrets.KONTAK }}
+          HARI_INI: ${{ github.event.inputs.hari_ini }}
+        run: node scripts/pengingat.js
