@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Perumahan Acasia</title>
+<meta name="description" content="Portal warga resmi Perumahan Acasia: informasi kegiatan, transparansi iuran, dan laporan warga.">
+<link rel="canonical" href="https://rezaramdani9-cmyk.github.io/Portal-Warga-Acasia/">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"Perumahan Acasia","alternateName":"Portal Warga Perumahan Acasia","url":"https://rezaramdani9-cmyk.github.io/Portal-Warga-Acasia/"}
+</script>
+<style>
+:root{--bg:#eef5f6;--fg:#2b2f33;--card:#fff;--ac:#1a8f8a;--bad:#c0392b;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1b26;--fg:#e6edf3;--card:#16283a;--ac:#2bb3ad;--bad:#ff6b5b}}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;font-family:system-ui,Arial,sans-serif;background:var(--bg);color:var(--fg)}
+main{max-width:460px;width:100%;background:var(--card);border-radius:16px;padding:32px 24px;text-align:center;box-shadow:0 4px 24px #0002}
+img{width:80px;height:80px;object-fit:contain;margin-bottom:8px}
+h1{margin:0 0 8px;font-size:22px;color:var(--bad)}
+.nama{font-weight:700;font-size:18px;margin-bottom:14px}
+p{line-height:1.55;font-size:14px;margin:0 0 18px}
+a.btn{display:inline-block;background:var(--ac);color:#fff;text-decoration:none;font-weight:700;padding:12px 26px;border-radius:10px}
+.muted{opacity:.7;font-size:12px;margin-top:18px}
+</style>
+</head>
+<body>
+<main id="box"><img src="favicon.png" alt="Logo Perumahan Acasia"><p>Memuat Perumahan Acasia&hellip;</p></main>
+<script>
+/* ===== PENGATURAN KLIEN: ACASIA ===== */
+const CFG = {
+  ID: "acasia",
+  NAMA: "Perumahan Acasia",
+  STATUS_URL: "https://raw.githubusercontent.com/rezaramdani9-cmyk/Portal-Warga-Acasia/main/status.json",
+  APP: "app.html",
+  WA: "6281234567890",        // GANTI: nomor WA kamu
+  FAIL_OPEN: true
+};
+/* ==================================== */
+
+const box = document.getElementById("box");
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const tgl = s => new Date(s + "T00:00:00+07:00").toLocaleDateString("id-ID", {day:"numeric", month:"long", year:"numeric"});
+
+function layarExpired(alasan, berakhir) {
+  const pesan = encodeURIComponent(`Halo admin, saya ingin memperpanjang masa berlaku website ${CFG.NAMA}.`);
+  box.innerHTML = `
+    <img src="favicon.png" alt="Logo ${esc(CFG.NAMA)}">
+    <h1>Masa Berlaku Website Berakhir</h1>
+    <div class="nama">${esc(CFG.NAMA)}</div>
+    <p>${alasan}${berakhir ? " Berakhir pada <b>" + tgl(berakhir) + "</b>." : ""}<br>
+    Silakan hubungi administrator untuk perpanjangan masa berlaku.</p>
+    <a class="btn" href="https://wa.me/${CFG.WA}?text=${pesan}">Hubungi Admin via WhatsApp</a>
+    <div class="muted">Data tetap aman dan aktif kembali setelah diperpanjang.</div>`;
+}
+
+(async () => {
+  let d;
+  try {
+    const r = await fetch(CFG.STATUS_URL + "?t=" + Date.now(), {cache: "no-store"});
+    if (!r.ok) throw 0;
+    d = (await r.json())[CFG.ID];
+  } catch (e) {
+    if (CFG.FAIL_OPEN) return location.replace(CFG.APP + location.hash);
+    return layarExpired("Status website tidak dapat diverifikasi.");
+  }
+  if (!d) return layarExpired("Website ini tidak terdaftar.");
+  if (d.status && d.status !== "aktif") return layarExpired("Website ini dinonaktifkan sementara.", d.berakhir);
+  if (Date.now() > new Date(d.berakhir + "T23:59:59+07:00").getTime())
+    return layarExpired("Masa berlaku website telah berakhir.", d.berakhir);
+  location.replace(CFG.APP + location.hash);
+})();
+</script>
+<noscript><p style="text-align:center">Aktifkan JavaScript atau buka <a href="app.html">portal warga</a>.</p></noscript>
+</body>
+</html>
