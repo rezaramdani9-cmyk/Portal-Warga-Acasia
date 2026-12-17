@@ -10,7 +10,7 @@
   var ID = "acasia";
   var NAMA = "Perumahan Acasia";
   var URL = "https://raw.githubusercontent.com/rezaramdani9-cmyk/Portal-Warga-Acasia/main/status.json";
-  var WA_CADANGAN = "6281234567890"; // dipakai kalau wa_admin di status.json kosong
+  var WA_CADANGAN = "6285920763604"; // dipakai kalau wa_admin di status.json kosong
   var WARN_KONTRAK = 30;             // hari sebelum akhir kontrak mulai tampil pita
   var WARN_BAYAR = 5;                // hari sebelum akhir bulan berjalan mulai tampil pita
   var TOLERANSI_DEFAULT = 3;         // hari toleransi setelah bayar_sampai
